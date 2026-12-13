@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://y755o2g878lt"]
+
+[ext_resource type="Script" uid="uid://cw6adppjoyy4c" path="res://Scripts/frog.gd" id="1_4ygq6"]
+[ext_resource type="Texture2D" uid="uid://dmhea0ice3puf" path="res://Art/frog.png" id="1_85unm"]
+[ext_resource type="Texture2D" uid="uid://caskoeiucauvv" path="res://Art/tongue.png" id="3_c3muq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvrdk"]
+atlas = ExtResource("1_85unm")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_anyvr"]
+atlas = ExtResource("1_85unm")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdff1"]
+atlas = ExtResource("1_85unm")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbuj8"]
+atlas = ExtResource("1_85unm")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_igvty"]
+atlas = ExtResource("1_85unm")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ikmrr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xvrdk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_anyvr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdff1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kbuj8")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_igvty")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_poaat"]
+size = Vector2(19, 2)
+
+[node name="Frog" type="Node2D" unique_id=730857853]
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_4ygq6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=801060711]
+sprite_frames = SubResource("SpriteFrames_ikmrr")
+autoplay = "default"
+frame = 2
+frame_progress = 0.76671875
+
+[node name="Tongue" type="Sprite2D" parent="." unique_id=1872461012]
+position = Vector2(-20, -2)
+texture = ExtResource("3_c3muq")
+
+[node name="Area2D" type="Area2D" parent="Tongue" unique_id=1907576331]
+position = Vector2(20, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tongue/Area2D" unique_id=2102362145]
+position = Vector2(-17.5, -2)
+shape = SubResource("RectangleShape2D_poaat")
+
+[connection signal="body_entered" from="Tongue/Area2D" to="." method="_on_area_2d_body_entered"]

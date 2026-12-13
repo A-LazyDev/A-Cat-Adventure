@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://iqxr3rqhuelp"]
+
+[ext_resource type="Script" uid="uid://d0i5ypd6dfwtn" path="res://Scripts/end_screen.gd" id="1_f2mtv"]
+[ext_resource type="FontFile" uid="uid://btcef83ekpxoe" path="res://Art/PixelOperator8.ttf" id="2_1gwaw"]
+[ext_resource type="Script" uid="uid://blkw8yblqa4fn" path="res://Scripts/button.gd" id="3_bhpww"]
+
+[node name="End Screen" type="Control" unique_id=467707561]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f2mtv")
+
+[node name="Label" type="Label" parent="." unique_id=1367237478]
+layout_mode = 0
+offset_left = 284.0
+offset_top = 236.0
+offset_right = 1733.0
+offset_bottom = 434.0
+theme_override_colors/font_color = Color(8.122064e-08, 0.1133338, 0.11333383, 1)
+theme_override_fonts/font = ExtResource("2_1gwaw")
+theme_override_font_sizes/font_size = 56
+text = "Congrats on finishing the game :D
+Your time is X."
+
+[node name="Button" type="Button" parent="." unique_id=373657319]
+layout_mode = 0
+offset_left = 715.0
+offset_top = 660.0
+offset_right = 1215.0
+offset_bottom = 811.0
+theme_override_font_sizes/font_size = 48
+text = "Play Again?"
+script = ExtResource("3_bhpww")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

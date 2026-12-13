@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://24awp6djh3i1"]
+
+[ext_resource type="Script" uid="uid://css5n4w6u8ky7" path="res://Scripts/gui.gd" id="1_qyd3e"]
+[ext_resource type="FontFile" uid="uid://btcef83ekpxoe" path="res://Art/PixelOperator8.ttf" id="2_bm56d"]
+
+[node name="GUI" type="CanvasLayer" unique_id=208609909]
+script = ExtResource("1_qyd3e")
+
+[node name="Label" type="Label" parent="." unique_id=950850521]
+offset_left = 25.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 161.0
+theme_override_colors/font_color = Color(0, 0.095769025, 0.09576901, 1)
+theme_override_fonts/font = ExtResource("2_bm56d")
+theme_override_font_sizes/font_size = 40
+text = "Height: y
+Speed: x"

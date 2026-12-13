@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://btgb8ukrfkgy2"]
+
+[ext_resource type="Texture2D" uid="uid://qaqtarrx572t" path="res://Art/ice_platform.png" id="1_nxs8h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ikmrr"]
+size = Vector2(242, 80)
+
+[node name="ice_platform" type="AnimatableBody2D" unique_id=1691168630]
+scale = Vector2(0.25, 0.25)
+
+[node name="IcePlatform" type="Sprite2D" parent="." unique_id=22487391]
+position = Vector2(-1, 0)
+texture = ExtResource("1_nxs8h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=483283946]
+position = Vector2(1, -2)
+shape = SubResource("RectangleShape2D_ikmrr")
+one_way_collision = true

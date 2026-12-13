@@ -1,0 +1,91 @@
+[gd_scene format=4 uid="uid://b8v1q6ofdecxw"]
+
+[ext_resource type="PackedScene" uid="uid://ocsjfcpddmaa" path="res://Scenes/player.tscn" id="1_ebmjs"]
+[ext_resource type="Texture2D" uid="uid://bibm3no7xtplw" path="res://Art/Floor.png" id="2_i6g32"]
+[ext_resource type="PackedScene" uid="uid://delovqs4q3oxe" path="res://Scenes/jumppad.tscn" id="3_3dryh"]
+[ext_resource type="PackedScene" uid="uid://bsiot8o0bnp2g" path="res://Scenes/killzone.tscn" id="4_3dryh"]
+[ext_resource type="Texture2D" uid="uid://n2ln8f6h8vuy" path="res://Art/New_Grass_Floor.png" id="4_i6g32"]
+[ext_resource type="Texture2D" uid="uid://frr5w17iwlg4" path="res://Art/Ice_Floor.png" id="5_1l0tm"]
+[ext_resource type="PackedScene" uid="uid://dmrto2eywjsoa" path="res://Scenes/speedchange.tscn" id="7_1l0tm"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ikmrr"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3dryh"]
+texture = ExtResource("2_i6g32")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10.7117605, -5.0083275, 8, -5.152976, 8, 8, -8, 8, -8, -2.3704891, -10.640468, -2.4596055)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5.152976, 8, -5.152976, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5.152976, 8, -5.152976, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5.152976, 8, -5.152976, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5.152976, 8, -5.152976, 8, 8, -8, 8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5.152976, 8, -5.152976, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1l0tm"]
+texture = ExtResource("4_i6g32")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v158k"]
+texture = ExtResource("5_1l0tm")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+
+[sub_resource type="TileSet" id="TileSet_ikmrr"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_3dryh")
+sources/1 = SubResource("TileSetAtlasSource_1l0tm")
+sources/2 = SubResource("TileSetAtlasSource_v158k")
+
+[node name="Base Game" type="Node2D" unique_id=1552306542]
+
+[node name="Player" parent="." unique_id=1720509473 instance=ExtResource("1_ebmjs")]
+z_index = 5
+position = Vector2(-4.7683716e-07, -31.00002)
+scale = Vector2(0.6, 0.6)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1881391497]
+zoom = Vector2(5, 5)
+limit_left = -1000
+limit_right = 1000
+limit_bottom = 200
+metadata/_edit_group_ = true
+
+[node name="killzone" parent="." unique_id=162691856 instance=ExtResource("4_3dryh")]
+position = Vector2(0, 167)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=228106343]
+position = Vector2(-1.999999, -0.9999924)
+scale = Vector2(10, 10)
+shape = SubResource("WorldBoundaryShape2D_ikmrr")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1602436471]
+tile_map_data = PackedByteArray("AAD6////AQAAAAAAAAD7////AQAAAAAAAAD8////AQAAAAAAAAD9////AQAAAAAAAAD+////AQAAAAAAAAD/////AQAAAAAAAAAAAP//AQAAAAAAAAABAP//AQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAAEAP//AQAAAAAAAAD5////AQAAAAAAAAD4////AQAAAAAAAAD3////AQAAAAAAAAD2////AQAAAAAAAAD1////AQAAAAAAAAD0////AQAAAAAAAADz////AQAAAAAAAADy////AQAAAAAAAADx////AQAAAAAAAAAFAP//AQAAAAAAAAAGAP//AQAAAAAAAAAHAP//AQAAAAAAAAAIAP//AQAAAAAAAAAJAP//AQAAAAAAAAAKAP//AQAAAAAAAAALAP//AQAAAAAAAAAMAP//AQAAAAAAAAANAP//AQAAAAAAAADw////AQAAAAEAAAAOAP//AQABAAAAAADy//v/AQAAAAEAAADz//v/AQAAAAAAAAD0//v/AQAAAAAAAAD1//v/AQAAAAAAAAD2//v/AQABAAAAAAD7//f/AQAAAAEAAAD8//f/AQAAAAAAAAD9//f/AQAAAAAAAAD+//f/AQAAAAAAAAD///f/AQAAAAAAAAAAAPf/AQAAAAAAAAABAPf/AQAAAAAAAAAHAPX/AQAAAAEAAAAIAPX/AQAAAAAAAAAJAPX/AQAAAAAAAAAKAPX/AQAAAAAAAAALAPX/AQAAAAAAAAAMAPX/AQAAAAAAAAANAPX/AQAAAAAAAAD9/+3/AQAAAAEAAAD+/+3/AQAAAAAAAAD//+3/AQAAAAAAAAAAAO3/AQAAAAAAAAABAO3/AQAAAAAAAAACAO3/AQAAAAAAAADz/+j/AQAAAAEAAAD0/+j/AQAAAAAAAAD1/+j/AQAAAAAAAAD2/+j/AQAAAAAAAAD3/+j/AQAAAAAAAAD4/+j/AQABAAAAAAACAOP/AQAAAAEAAAADAOP/AQAAAAAAAAAEAOP/AQAAAAAAAAAFAOP/AQAAAAAAAAAGAOP/AQAAAAAAAAAHAOP/AQAAAAAAAAAIAOP/AQAAAAAAAAAJAOP/AQAAAAAAAAAKAOP/AQAAAAAAAAALAOP/AQAAAAAAAAAMAOP/AQABAAAAAAD6/9r/AQAAAAEAAAD7/9r/AQAAAAAAAAD8/9r/AQAAAAAAAAD9/9r/AQAAAAAAAAD+/9r/AQAAAAAAAAD//9r/AQAAAAAAAAAAANr/AQABAAAAAAAPANX/AQABAAAAAAAOANX/AQAAAAAAAAANANX/AQAAAAAAAAAMANX/AQAAAAAAAAALANX/AQAAAAAAAAAKANX/AQAAAAAAAAAJANX/AQAAAAEAAAAEAPD/AQAAAAEAAAAFAPD/AQAAAAAAAAAGAPD/AQABAAAAAAAOAPX/AQABAAAAAAADAO3/AQABAAAAAAACAPf/AQABAAAAAAAOAO//AQABAAAAAAANAO//AQAAAAAAAAAMAO//AQAAAAEAAAD5//H/AQAAAAAAAADz//H/AQAAAAEAAAD0//H/AQAAAAAAAAD1//H/AQAAAAAAAAD2//H/AQAAAAAAAAD3//H/AQAAAAAAAAD4//H/AQAAAAAAAAD6/+X/AQAAAAEAAAD7/+X/AQAAAAAAAAD8/+X/AQABAAAAAAACAOn/AQABAAAAAAABAOn/AQAAAAAAAAAAAOn/AQAAAAEAAAAGAPv/AQAAAAAAAAAHAPv/AQAAAAAAAAAIAPv/AQAAAAAAAAAFAPv/AQAAAAEAAAAJAPv/AQABAAAAAAD6//H/AQABAAAAAADz/9H/AAAAAAAAAADx/+H/AAAAAAAAAADx//H/AAAAAAAAAADz/8L/AAAAAAAAAADz/6L/AAAAAAAAAAD0/5P/AAAAAAAAAAD0/4P/AAAAAAAAAAD0/3P/AAAAAAAAAAD0/2T/AAAAAAAAAAD0/0T/AAAAAAAAAADz/1T/AAAAAAAAAADz/7L/AAAAAAAAAAD1/8L/AQAAAAEAAAD2/8L/AQAAAAAAAAD3/8L/AQAAAAAAAAD4/8L/AQAAAAAAAAD5/8L/AQAAAAAAAAD6/8L/AQAAAAAAAAD7/8L/AQAAAAAAAAD8/8L/AQAAAAAAAAD9/8L/AQABAAAAAAAOAML/AQABAAAAAAANAML/AQAAAAAAAAAMAML/AQAAAAAAAAALAML/AQAAAAAAAAAKAML/AQAAAAAAAAAJAML/AQAAAAAAAAAIAML/AQAAAAAAAAAHAML/AQAAAAEAAAD1/7r/AgAAAAAAAAD2/7r/AgABAAAAAAD3/7r/AgABAAAAAAD4/7r/AgABAAAAAAD5/7r/AgACAAAAAAAEAL3/AgABAAAAAAAFAL3/AgABAAAAAAAGAL3/AgABAAAAAAAHAL3/AgACAAAAAAADAL3/AgAAAAAAAAD9/7b/AgAAAAAAAAD+/7b/AgABAAAAAAD//7b/AgABAAAAAAAAALb/AgABAAAAAAABALb/AgACAAAAAAD9/7L/AgACAAAAAAD8/7L/AgABAAAAAAD7/7L/AgABAAAAAAD6/7L/AgABAAAAAAD5/7L/AgABAAAAAAD4/7L/AgAAAAAAAAA=")
+tile_set = SubResource("TileSet_ikmrr")
+
+[node name="jumpads" type="Node" parent="." unique_id=617468070]
+
+[node name="jumppad" parent="jumpads" unique_id=1206007311 instance=ExtResource("3_3dryh")]
+position = Vector2(-109, -33)
+
+[node name="jumppad2" parent="jumpads" unique_id=1519293023 instance=ExtResource("3_3dryh")]
+position = Vector2(-63, -157)
+
+[node name="jumppad3" parent="jumpads" unique_id=376671736 instance=ExtResource("3_3dryh")]
+position = Vector2(119, -479)
+
+[node name="Speedchanges" type="Node" parent="." unique_id=1215648558]
+
+[node name="speedchange" parent="Speedchanges" unique_id=392929414 instance=ExtResource("7_1l0tm")]

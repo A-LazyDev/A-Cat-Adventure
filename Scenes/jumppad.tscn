@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://delovqs4q3oxe"]
+
+[ext_resource type="Texture2D" uid="uid://dvb76kaa6yn1q" path="res://Art/jumppad_full.png" id="1_fpy0n"]
+[ext_resource type="Script" uid="uid://ddmm0j637mte3" path="res://Scripts/jumppad.gd" id="1_plywp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_plywp"]
+atlas = ExtResource("1_fpy0n")
+region = Rect2(0, 0, 1536, 1536)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xp8r"]
+atlas = ExtResource("1_fpy0n")
+region = Rect2(1536, 0, 1536, 1536)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uutqb"]
+atlas = ExtResource("1_fpy0n")
+region = Rect2(0, 1536, 1536, 1536)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ikmrr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_plywp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3xp8r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uutqb")
+}],
+"loop": 2,
+"name": &"jumped",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cm2vq"]
+size = Vector2(145.5, 123)
+
+[node name="jumppad" type="AnimatableBody2D" unique_id=1206007311]
+scale = Vector2(0.25, 0.25)
+script = ExtResource("1_plywp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=767552010]
+position = Vector2(-1, 0)
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_ikmrr")
+animation = &"jumped"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=384087062]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1181462710]
+position = Vector2(-0.75, 4.5)
+shape = SubResource("RectangleShape2D_cm2vq")
+
+[node name="Timer" type="Timer" parent="." unique_id=1602270580]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dmrto2eywjsoa"]
+
+[ext_resource type="Script" uid="uid://c1q86yil18e4j" path="res://Scripts/speedchange.gd" id="1_66ueu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h4fw4"]
+size = Vector2(839, 14)
+
+[node name="speedchange" type="Area2D" unique_id=392929414]
+script = ExtResource("1_66ueu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1233197041]
+shape = SubResource("RectangleShape2D_h4fw4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

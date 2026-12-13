@@ -1,0 +1,31 @@
+[gd_scene format=4 uid="uid://b8v1q6ofdecxw"]
+
+[ext_resource type="PackedScene" uid="uid://ocsjfcpddmaa" path="res://Scenes/player.tscn" id="1_ebmjs"]
+[ext_resource type="Texture2D" uid="uid://bkrpqpon1ca8k" path="res://Art/platform 1.png" id="3_wrm1d"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3dryh"]
+texture = ExtResource("3_wrm1d")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32.016987, 26.791336, -17.508255, 26.989573, -17.508263, -26.877697, 32.04856, -26.854485)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.016987, -26.791336, 32.048565, -26.94921, 32.016987, 26.854485, -32.04856, 26.854485)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.016987, -26.791336, 32.048565, -26.94921, 32.016987, 26.854485, -32.04856, 26.854485)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32.016987, -26.791336, 13.261475, -27.107082, 13.072025, 26.728186, -32.04856, 26.854485)
+
+[sub_resource type="TileSet" id="TileSet_2h83x"]
+physics_layer_0/collision_layer = 1
+sources/5 = SubResource("TileSetAtlasSource_3dryh")
+
+[node name="Base Game" type="Node2D" unique_id=1552306542]
+
+[node name="player" parent="." unique_id=1720509473 instance=ExtResource("1_ebmjs")]
+position = Vector2(-75.99999, -104)
+scale = Vector2(0.4, 0.4)
+script = null
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=38362070]
+tile_map_data = PackedByteArray("AADu/wAABQAAAAAAAADy/wAABQABAAAAAAD2/wAABQABAAAAAAD6/wAABQACAAAAAAD+/wAABQACAAAAAAACAAAABQACAAAAAAAGAAAABQABAAAAAAAKAAAABQACAAAAAAAOAAAABQADAAAAAAA=")
+tile_set = SubResource("TileSet_2h83x")
